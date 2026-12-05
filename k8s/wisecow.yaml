@@ -44,6 +44,8 @@ spec:
       labels:
         app: wisecow
     spec:
+      # Keep generated Service variables from overriding application config.
+      enableServiceLinks: false
       automountServiceAccountToken: false
       securityContext:
         runAsNonRoot: true
@@ -58,6 +60,8 @@ spec:
           env:
             - name: WISECOW_BIND
               value: 127.0.0.1
+            - name: WISECOW_PORT
+              value: "4499"
           ports:
             - name: app-http
               containerPort: 4499
