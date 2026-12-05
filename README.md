@@ -27,8 +27,8 @@ Use Bash (e.g. WSL with Docker Desktop integration), Docker, kubectl, kind and O
 kind create cluster --name wisecow
 docker build -t wisecow:local .
 kind load docker-image wisecow:local --name wisecow
-./scripts/demo-tls.sh wisecow ./tls
-./scripts/deploy.sh wisecow:local wisecow
+bash scripts/demo-tls.sh wisecow ./tls
+bash scripts/deploy.sh wisecow:local wisecow
 kubectl -n wisecow port-forward service/wisecow 8443:443 --address 127.0.0.1
 ```
 
